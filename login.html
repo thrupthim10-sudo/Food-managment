@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>FoodSaver - Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="login-container">
+        <h1>FoodSaver</h1>
+        <p>Reduce Waste, Save Food!</p>
+
+        <h2>Login</h2>
+
+        <form id="loginForm">
+            <input type="email" id="email" placeholder="Email Address" required>
+
+            <input type="password" id="password" placeholder="Password" required>
+
+            <button type="submit">Login</button>
+        </form>
+
+        <p>Don't have an account?
+            <a href="signup.html">Sign Up</a>
+        </p>
+    </div>
+<script>
+document.getElementById("loginForm").addEventListener("submit", async function(e) {
+    e.preventDefault();
+
+    const email = document.getElementById("email").value;
+    const password = document.getElementById("password").value;
+
+    try {
+        const response = await fetch("http://127.0.0.1:5001/login", {
+            method: "POST",
+            credentials: "include",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({email, password})
+        });
+
+        const result = await response.json();
+
+        if (response.ok) {
+            alert("Welcome, " + result.name + "!");
+            window.location.href = "index.html";
+        } else {
+            alert(result.error);
+        }
+    } catch (error) {
+        alert("Cannot connect to server. Please check Flask.");
+    }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>FoodSaver - Sign Up</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="login-container">
+        <h1>FoodSaver</h1>
+        <p>Reduce Waste, Save Food!</p>
+
+        <h2>Create Account</h2>
+
+        <form id="signupForm">
+            <input type="text" id="name" placeholder="Full Name" required>
+
+            <input type="email" id="email" placeholder="Email Address" required>
+
+            <input type="password" id="password" placeholder="Create Password" required>
+
+            <button type="submit">Sign Up</button>
+        </form>
+
+        <p>Already have an account?
+            <a href="login.html">Login</a>
+        </p>
+    </div>
+<script>
+document.getElementById("signupForm").addEventListener("submit", async function(e) {
+    e.preventDefault();
+
+    const name = document.getElementById("name").value;
+    const email = document.getElementById("email").value;
+    const password = document.getElementById("password").value;
+
+    try {
+        const response = await fetch("http://127.0.0.1:5001/signup", {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({name, email, password})
+        });
+
+        const result = await response.json();
+
+        if (response.ok) {
+            alert("Account created successfully! Please login.");
+            window.location.href = "login.html";
+        } else {
+            alert(result.error);
+        }
+    } catch (error) {
+        alert("Cannot connect to server. Please check Flask.");
+    }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FoodSaver</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>🥗 FoodSaver</h1>
+        <p>Reduce Waste, Save Food!</p>
+    </header>
+
+    <nav>
+    <a href="#dashboard">Dashboard</a>
+    <a href="#inventory">Food Inventory</a>
+    <a href="#expiryAlerts">Expiry Tracker</a>
+    <a href="#donation">Food Donation</a>
+    </nav>
+
+    <main id="dashboard">
+        <h2>Welcome to FoodSaver!</h2>
+
+        <p>Manage your food and prevent food wastage.</p>
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>Total Food Items</h3>
+                <h2 id="totalCount">0</h2>
+            </div>
+
+            <div class="card">
+                <h3>Expiring Soon</h3>
+                <h2 id="expiringCount">0</h2>
+            </div>
+
+            <div class="card">
+                <h3>Expired Items</h3>
+                <h2 id="expiredCount">0</h2>
+            </div>
+
+        </div>
+        <section class="food-section">
+
+    <h2>Add Food Item</h2>
+
+    <form id="foodForm">
+
+        <input type="text"
+        id="foodName"
+        placeholder="Enter food name"
+        required>
+
+        <input type="number"
+        id="quantity"
+        placeholder="Enter quantity"
+        min="1"
+        required>
+
+        <label>Expiry Date:</label>
+
+        <input type="date"
+        id="expiryDate"
+        required>
+
+        <button type="submit">Add Food</button>
+
+    </form>
+
+    <h2 id="">Food Inventory</h2>
+    <div id="expiryAlerts"></div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Food Name</th>
+                <th>Quantity</th>
+                <th>Expiry Date</th>
+                <th>Status</th>
+                <th>Edit</th>
+                <th>Action</th>
+            
+            </tr>
+        </thead>
+
+        <tbody id="foodList">
+        </tbody>
+    </table>
+
+</section>
+<section id="donation">
+    <h2>Food Donation</h2>
+    <p>Donate surplus food instead of wasting it.</p>
+
+    <form id="donationForm">
+        <input type="text" id="donationFood"
+        placeholder="Food Name" required>
+
+        <input type="text" id="donationQuantity"
+        placeholder="Quantity" required>
+
+        <input type="text" id="donationLocation"
+        placeholder="Pickup Location" required>
+
+        <button type="submit">Donate Food</button>
+    </form>
+
+    <div id="donationList"></div>
+</section>
+</section>  <!-- Food Donation ends here -->
+
+<section id="reports">
+    <h2>Food Reports & Analytics</h2>
+
+    <div class="report-box">
+        <h3>Food Status Report</h3>
+        <p>Fresh Food: <span id="freshReport">0</span></p>
+        <p>Expiring Soon: <span id="soonReport">0</span></p>
+        <p>Expired Food: <span id="expiredReport">0</span></p>
+    </div>
+</section>
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
